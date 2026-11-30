@@ -108,7 +108,8 @@ The Claude skill link points to that shared copy. The separate `openrouter`
 command on PATH is an older proxy launcher. See [section 7](#7-models).
 
 `install.sh` also adds one hook line to `~/.zprofile`. That line loads
-`home/firstmate-env.zsh`, which sets `FM_WORKSPACE`, `FM_HOME` and `FM_BACKEND`.
+`home/firstmate-env.zsh`, which sets `FM_WORKSPACE` and `FM_HOME`. It defaults
+`FM_BACKEND` to `herdr` outside native Rex tabs.
 The hook sources `~/.config/firstmate/env.zsh`, which the installer links to the checkout.
 
 `install.sh` does not write `~/.claude/settings.json`. Section 5 tells you what

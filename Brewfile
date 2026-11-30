@@ -77,6 +77,8 @@ cask "lm-studio"
 cask "opensuperwhisper"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
+# Rex Beta has no official Homebrew cask. Download it from Superlogical:
+# https://www.superlogical.com/rex/docs/installation
 uv "arize-ax-cli"
 uv "browser-use"
 uv "mempalace"

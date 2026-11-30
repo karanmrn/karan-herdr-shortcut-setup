@@ -196,6 +196,98 @@ Do not start a new local fleet on the MacBook. If remote access or an existing
 session is unavailable, stop and ask the person how to connect. Do not create
 a replacement fleet. Confirm the session's host before giving it project work.
 
+### Rex
+
+1. Check for `/Applications/Rex Beta.app`. If it is absent, use the
+   [Superlogical download page](https://www.superlogical.com/rex/docs/installation).
+   Rex Beta requires beta access and has no official Homebrew cask.
+   **STOP:** Ask the person to sign in to the beta and approve any macOS prompts.
+2. Run `~/.dotfiles-karan/install.sh` to link `~/.config/rex/init.lua`. The
+   installer backs up any existing file. Review and merge any custom bindings
+   from the backup before reloading. Keep the backup. If the server uses
+   `XDG_CONFIG_HOME` or `REX_CONFIG`, use **Copy Config File Path** in Rex to
+   find the active file and merge the bindings there.
+3. Open a local Rex tab. Check the config and reload it on the server's Mac.
+
+   ```sh
+   rex_cli="${REX_BIN_DIR:?Open a local Rex tab first}/rex"
+   "$rex_cli" config check
+   "$rex_cli" --autostart=false config reload
+   "$rex_cli" --autostart=false keymap
+   ```
+
+4. Set the terminal font in **Settings > Terminal > Typography**. Use
+   `JetBrainsMono Nerd Font` at 14 pt to match WezTerm, or `Hack Nerd Font`
+   at 15 pt to match Ghostty. Use **Import Theme File** in the Rex command
+   palette to import the Ghostty `Rose Pine Moon` theme. The Ghostty app
+   includes it at `/Applications/Ghostty.app/Contents/Resources/ghostty/themes/Rose Pine Moon`.
+   Select the imported theme under **Settings > Themes** for your appearance.
+   For the WezTerm layout, set the toolbar to **Below** and use padding of
+   14 pt horizontally and 12 pt vertically. Rex uses its own glass effects.
+5. Open a fresh shell tab. Leave **Settings > Terminal > Shell > Startup command**
+   empty if the macOS login shell is `/bin/zsh`. Otherwise set the startup
+   command to `/bin/zsh -l`. Check `ps -p $$ -o comm=` for `zsh`. Check `type fm`
+   and `command -v starship` for the FirstMate function and prompt command.
+   The installed zsh files load Starship and `~/.config/starship.toml`.
+
+In Rex, press `Ctrl+A`, release it, then press the next key.
+
+| Next key | Rex action |
+| --- | --- |
+| `\|` or `-` | Split right or down |
+| `h`, `j`, `k`, `l` | Focus the pane to the left, below, above, or to the right |
+| `z` or `c` | Zoom the pane or open a tab |
+| `Space` or `d` | Open the command palette or pick a model from `devin models` |
+| `Ctrl+A` | Send one `Ctrl+A` to the shell |
+| `f` | Open a FirstMate tab with the Rex backend |
+
+**Herdr inside Rex.** Use Rex as the terminal for a Herdr session. On the host
+that owns the session, enter `herdr`, then run `fm` inside Herdr if you need to
+open FirstMate. Herdr keeps `Ctrl+B`, then `h/j/k/l` for focus, `"` and `%` for
+splits, `c` and `&` for tabs, `w` for the workspace picker, `g` for goto, and
+`y` for copy mode. Follow the remote-control instructions above on the MacBook.
+
+**FirstMate with the Rex backend.** Use this mode only for a FirstMate home
+that the person approved to run on the Rex server's Mac. Open a plain local
+Rex tab and run the checks below before launching FirstMate. Both revisions
+must be at least 5. The endpoint must start with `unix://`.
+
+```sh
+rex_cli="${REX_BIN_DIR:?Open a local Rex tab first}/rex"
+"$rex_cli" version
+"$rex_cli" --autostart=false api call server.status | jq -r '.api_revision'
+"$rex_cli" --autostart=false whoami --json | jq -r '.endpoint'
+```
+
+Run `FM_BACKEND=rex fm` for one launch, or use **FirstMate: Launch with Rex
+Backend** in the command palette. To select Rex for the approved FirstMate
+home, set its `config/backend` to the single word `rex` and run `fm` in a
+plain Rex tab. An explicit `FM_BACKEND` takes precedence over the file. With
+both unset, FirstMate detects a native Rex tab. For setup and an authorised
+test task, see [FirstMate's Rex backend guide](https://github.com/karanmrn/firstmate/blob/main/docs/rex-backend.md).
+
+#### Rex not behaving like the Mac Studio
+
+1. **Check the host.** Run `hostname -s` in the tab. Check which Mac owns the
+   shell and which Mac owns the existing FirstMate session.
+2. **Check the shell.** If `fm` is missing or the prompt differs, check the
+   zsh and Starship checks above. Run `readlink ~/.zshrc` and
+   `readlink ~/.config/starship.toml`. Open a new zsh tab after fixing the links.
+3. **Check the shortcuts.** Validate and reload the active `init.lua`. Check
+   `keymap` for the file's bindings. Use **Change Shortcut…** in Rex to check
+   shortcuts saved in the app. Those take precedence over the file. If Herdr's
+   `Ctrl+B` fails, remove any Rex binding that uses that prefix. If the Devin
+   picker fails, check `~/.local/bin/devin models` and use the current Rex Beta build.
+4. **Check the appearance.** Confirm the correct Nerd Font, point size, and
+   theme for the current light or dark appearance. The font and theme are
+   Rex app settings. The Lua file installs shortcuts and launch actions.
+5. **Check the backend.** If `fm` picks Herdr in a plain Rex tab, check the
+   shell for an inherited `FM_BACKEND=herdr` and check `config/backend` in
+   the intended FirstMate home. Start a fresh tab after fixing stale shell
+   startup settings. If `rex` is missing from `PATH`, use `$REX_BIN_DIR/rex`.
+   If the version or endpoint check fails, update Rex or use the local server.
+   Report an unavailable server or missing beta access as incomplete.
+
 ## 9. Install the daily update script
 
 ```sh
@@ -241,7 +333,8 @@ test -x ~/mac-studio-setup/scripts/update-all.sh
 ```
 
 Also report the FirstMate remote, installed skills, Claude plugin and MCP
-status, key-file permissions, and the person's terminal appearance check. State
-whether the remote Studio session was actually reached. List every unchecked
+status, key-file permissions, and the person's terminal appearance check. If
+the person uses Rex, report the config check, shortcuts, and selected backend.
+State whether the remote Studio session was reached. List every unchecked
 Studio setting, missing tool, login, permission, key, and package. The checks
 prove only the listed items. They do not prove that both Macs are identical.

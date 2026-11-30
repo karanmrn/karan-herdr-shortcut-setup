@@ -155,6 +155,35 @@ class AgentGlobsTest(unittest.TestCase):
         self.assertEqual(result.stdout, f"{self.home}/karan-agent-workspace\nherdr\n")
         self.assertEqual((self.home / ".zprofile").read_text().count("# firstmate portable env"), 1)
 
+    def test_installer_backs_up_and_links_rex_config_once(self):
+        dest = self.home / ".config/rex/init.lua"
+        dest.parent.mkdir(parents=True)
+        dest.write_text("-- Existing Rex configuration\n")
+
+        for _ in range(2):
+            result = self.install()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(dest.readlink(), REPO / "home/.config/rex/init.lua")
+
+        backups = list(dest.parent.glob("init.lua.pre-dotfiles-*"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_text(), "-- Existing Rex configuration\n")
+
+    def test_rex_login_allows_firstmate_backend_selection(self):
+        result = self.install()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        command = '. "$HOME/.zprofile"; printf "%s\\n" "${FM_BACKEND-unset}"'
+        rex = {"TERM_PROGRAM": "rex", "REX_BLOCK": "test-block"}
+        for markers, expected in [
+            (rex, "unset"),
+            ({**rex, "FM_BACKEND": "tmux"}, "tmux"),
+            ({**rex, "TERM_PROGRAM": "herdr", "HERDR_ENV": "1"}, "herdr"),
+        ]:
+            with self.subTest(markers=markers):
+                result = self.shell(command, markers)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, f"{expected}\n")
+
     def test_openrouter_skill_is_shared_and_executable(self):
         result = self.install()
         self.assertEqual(result.returncode, 0, result.stderr)
