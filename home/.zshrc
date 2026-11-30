@@ -124,7 +124,7 @@ alias co='codex --sandbox workspace-write --ask-for-approval never'
 # FirstMate fleet env (any cwd); see also ~/.zprofile hook from install.sh
 [ -f "$HOME/.config/firstmate/env.zsh" ] && source "$HOME/.config/firstmate/env.zsh"
 
-# fm: FirstMate entry point. Works from WezTerm, Ghostty, or cmux.
+# fm: FirstMate entry point. Works from WezTerm, Ghostty, Rex, or cmux.
 fm() {
   if [ ! -d "$FM_WORKSPACE" ]; then
     print -u2 "fm: workspace not found at $FM_WORKSPACE"

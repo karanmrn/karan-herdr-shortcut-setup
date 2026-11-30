@@ -26,6 +26,7 @@ home/.zshenv                       noninteractive shell PATH
 home/.zshrc                        shell: aliases, prompt, fm entry point
 home/.config/wezterm/wezterm.lua   WezTerm: rose-pine-moon look
 home/.config/ghostty/config        Ghostty: same look
+home/.config/rex/init.lua          Rex: WezTerm shortcuts and FirstMate launcher
 home/.config/herdr/config.toml     herdr: tmux-style keybindings (ctrl+b prefix)
 home/.config/starship.toml         prompt format
 home/.claude/skills/               Claude Code skills published from this Mac
@@ -146,7 +147,7 @@ and login `.zprofile` hooks. It preserves nonempty environment overrides:
 |---|---|
 | `FM_WORKSPACE` | `~/karan-agent-workspace` |
 | `FM_HOME` | the value of `FM_WORKSPACE` |
-| `FM_BACKEND` | `herdr` |
+| `FM_BACKEND` | `herdr` outside native Rex tabs. In a native Rex tab FirstMate can read `config/backend` or detect Rex. |
 
 ## claude-pubmaxx
 
