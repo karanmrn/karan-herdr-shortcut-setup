@@ -50,6 +50,7 @@ publisher's instructions. The dotfiles installer does not install them.
 |---|---|---|
 | Oh My Pi | [Oh My Pi](https://github.com/can1357/oh-my-pi) | `omp` |
 | Devin CLI | [Devin CLI](https://devin.ai/cli) | `devin` |
+| Droid | [Factory Droid quickstart](https://docs.factory.com/droid-cli/quickstart) | `droid` |
 | Hermes Agent | [Hermes installation](https://hermes-agent.nousresearch.com/docs/getting-started/installation) | `hermes` |
 | T3 Code | [T3 Code](https://github.com/pingdotgg/t3code) | `t3` |
 | Muse Code | [Muse Code](https://dev.meta.ai/docs/muse-code) | `muse` |
@@ -57,7 +58,8 @@ publisher's instructions. The dotfiles installer does not install them.
 | Grok | `npm install -g @xai-official/grok` | `grok` |
 
 The main Mac also has `opencode` and `cursor-agent`. The installer links shared
-instructions for opencode and grok. It does not configure the other tools.
+instructions for opencode and grok. It preserves existing Claude instructions.
+It does not configure the other tools.
 
 The AXI command-line tools are in `~/.local/bin`: `gh-axi`, `chrome-devtools-axi`,
 `quota-axi` and `tasks-axi`. `treehouse` (worktree pool) is also there.
@@ -86,7 +88,7 @@ links:
 
 | Link in your home folder | Repo file |
 |---|---|
-| `~/.claude/CLAUDE.md` | `home/.config/agents/AGENTS.md` |
+| `~/.claude/CLAUDE.md` | `home/.config/agents/AGENTS.md`, only if absent |
 | `~/.codex/AGENTS.md` | `home/.config/agents/AGENTS.md` |
 | `~/.config/opencode/AGENTS.md` | `home/.config/agents/AGENTS.md` |
 | `~/.grok/AGENTS.md` | `home/.config/agents/AGENTS.md` |
@@ -99,9 +101,10 @@ links:
 | `~/.local/bin/openrouter` | `home/.local/bin/openrouter` |
 | `~/.zshrc`, `~/.zshenv` | `home/.zshrc`, `home/.zshenv` |
 
-The installer links the same `AGENTS.md` to all four instruction paths. The live
-file says Claude Code has separate instructions, but the observed Studio link
-points to this shared file. Review Claude-only routing after installation.
+The installer links the shared `AGENTS.md` to the other instruction paths. It
+preserves an existing Claude instruction file or link. The Studio's Claude
+path pointed to the shared file on 1 December 2026. Review Claude-only routing
+after installation.
 
 The installer links the live OpenRouter skill into `~/.agents/skills/openrouter`.
 The Claude skill link points to that shared copy. The separate `openrouter`

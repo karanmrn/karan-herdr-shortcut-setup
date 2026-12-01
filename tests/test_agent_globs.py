@@ -78,7 +78,7 @@ class AgentGlobsTest(unittest.TestCase):
 
     def test_installer_preserves_instruction_aliases_and_is_idempotent(self):
         aliases = [
-            ".claude/CLAUDE.md", ".codex/AGENTS.md",
+            ".codex/AGENTS.md",
             ".config/opencode/AGENTS.md", ".grok/AGENTS.md",
         ]
         source = REPO / "home/.config/agents/AGENTS.md"
@@ -130,6 +130,17 @@ class AgentGlobsTest(unittest.TestCase):
                             )
                     if state == "valid":
                         self.assertEqual(original.read_text(), "Existing instructions\n")
+
+    def test_installer_keeps_existing_claude_instructions(self):
+        dest = self.home / ".claude/CLAUDE.md"
+        dest.parent.mkdir(parents=True)
+        dest.write_text("Claude-specific instructions\n")
+        for _ in range(2):
+            result = self.install()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(dest.is_symlink())
+            self.assertEqual(dest.read_text(), "Claude-specific instructions\n")
+            self.assertEqual(list(dest.parent.glob("CLAUDE.md.pre-dotfiles-*")), [])
 
     def test_installer_links_absent_destination_and_is_idempotent(self):
         dest = self.home / ".zshenv"

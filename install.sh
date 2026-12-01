@@ -61,7 +61,12 @@ else
   echo "ok     .zprofile firstmate hook"
 fi
 
-link ".claude/CLAUDE.md" "$REPO/home/.config/agents/AGENTS.md"
+# Claude may have its own instructions in addition to the shared rules.
+if [ -e "$HOME/.claude/CLAUDE.md" ] || [ -L "$HOME/.claude/CLAUDE.md" ]; then
+  echo "keep   .claude/CLAUDE.md (existing Claude instructions)"
+else
+  link ".claude/CLAUDE.md" "$REPO/home/.config/agents/AGENTS.md"
+fi
 link ".codex/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
 link ".config/opencode/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
 link ".grok/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
