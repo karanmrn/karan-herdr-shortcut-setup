@@ -39,6 +39,7 @@ rows = [
       { contains = "claude", ignore_case = true, fg = "#89b4fa" },
       { contains = "codex", ignore_case = true, fg = "#94e2d5" },
       { contains = "grok", ignore_case = true, fg = "#f38ba8" },
+      # Grok Build: retain the Cursor token that Herdr reports for this agent.
       { contains = "cursor", ignore_case = true, fg = "#cba6f7" },
       { equals = "pi", ignore_case = true, fg = "#f9e2af" },
       { contains = "opencode", ignore_case = true, fg = "#74c7ec" },

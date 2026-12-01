@@ -205,6 +205,14 @@ a replacement fleet. Confirm the session's host before giving it project work.
 
 ### Rex
 
+![Layout preview generated from this repo config](docs/setup-layout.png)
+
+This is a layout preview generated from this repo config. The sidebar shows
+example agent rows. The top bar shows example tabs. The main pane shows
+placeholder text. The labels and session contents do not depict a live fleet.
+Herdr supplies agent names. The config retains its `cursor` match for the
+Grok Build colour, so it cannot rename the displayed agent token.
+
 1. Check for `/Applications/Rex Beta.app`. If it is absent, use the
    [Superlogical download page](https://www.superlogical.com/rex/docs/installation).
    Rex Beta requires beta access and has no official Homebrew cask.
