@@ -80,7 +80,9 @@ brew install --cask ghostty
 ```
 
 The installer backs up replaced paths with a `pre-dotfiles` suffix. Review its
-output. The Brewfile is a Studio snapshot and can download many packages. It
+output. It preserves an existing `~/.claude/CLAUDE.md`. Review that file
+separately for Claude-specific instructions. The Brewfile is a Studio snapshot
+and can download many packages. It
 also contains npm and uv entries. A failure is not proof that later entries
 installed. Read the error, fix the dependency, and rerun the bundle. Do not
 delete backup files. Verify in a new terminal:
@@ -97,17 +99,22 @@ this snapshot. The snapshot excludes tools installed by other methods.
 
 ## 5. Install harnesses and sign in
 
-The Brewfile includes Claude Code, Codex, Pi and Grok. Check them:
+The Brewfile includes Claude Code, Codex, Pi and Grok. Droid uses a separate
+[Factory installer](https://docs.factory.com/droid-cli/quickstart). Follow the
+current publisher instructions if Droid is needed. Check the commands:
 
 ```sh
-command -v claude codex pi grok
+command -v claude codex pi grok droid
 claude --version
 codex --version
+droid --version
 ```
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails.
+any package that still fails. On 1 December 2026 the Studio reported Claude
+Code 2.1.333, Droid 1.24.0 and Herdr 0.9.5. These are observations, not
+pinned versions. Record installed versions and explain any differences.
 
 **STOP:** Ask the person to run `claude` and `codex` and complete each login.
 Do not enter credentials for them. Check `claude auth status` and
@@ -208,6 +215,8 @@ a replacement fleet. Confirm the session's host before giving it project work.
    `XDG_CONFIG_HOME` or `REX_CONFIG`, use **Copy Config File Path** in Rex to
    find the active file and merge the bindings there.
 3. Open a local Rex tab. Check the config and reload it on the server's Mac.
+   The Studio had Rex Beta installed on 1 December 2026, but its default
+   config path was absent. Do not claim its live shortcuts matched this file.
 
    ```sh
    rex_cli="${REX_BIN_DIR:?Open a local Rex tab first}/rex"
