@@ -48,6 +48,7 @@ publisher's instructions. The dotfiles installer does not install them.
 
 | Tool | Installation source | Main Mac command |
 |---|---|---|
+| OpenCode | [OpenCode](https://opencode.ai/docs/) | `opencode` |
 | Oh My Pi | [Oh My Pi](https://github.com/can1357/oh-my-pi) | `omp` |
 | Devin CLI | [Devin CLI](https://devin.ai/cli) | `devin` |
 | Droid | [Factory Droid quickstart](https://docs.factory.com/droid-cli/quickstart) | `droid` |
@@ -57,7 +58,7 @@ publisher's instructions. The dotfiles installer does not install them.
 | Pi | `npm install -g @earendil-works/pi-coding-agent` | `pi` |
 | Grok | `npm install -g @xai-official/grok` | `grok` |
 
-The main Mac also has `opencode` and `cursor-agent`. The installer links shared
+The main Mac also has `cursor-agent`. The installer links shared
 instructions for opencode and grok. It preserves existing Claude instructions.
 It does not configure the other tools.
 
