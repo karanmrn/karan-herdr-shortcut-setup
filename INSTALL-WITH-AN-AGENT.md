@@ -1,6 +1,6 @@
 # Set up a new Mac with an agent
 
-The Mac Studio keeps running the fleet. The MacBook is a remote control by default.
+The Mac Studio keeps running the fleet. The Mac Pro is a remote control by default.
 Do not start a second fleet on the same projects. Do not copy fleet state, sessions,
 logs, runner registrations, or credentials from the Studio.
 
@@ -9,7 +9,7 @@ After the clone in step 3, paste this prompt into Claude Opus:
 > Read INSTALL-WITH-AN-AGENT.md in this repo and set up this Mac; stop and ask me at each STOP point
 
 The person must complete steps 1 to 3 if an agent is not available yet. The
-agent then checks those steps and continues. Run commands as the MacBook user.
+agent then checks those steps and continues. Run commands as the new Mac user.
 A STOP requires the person to act before the agent continues. Never ask them to
 paste a password, token, or key into the agent session. Do not print secrets.
 Record failures and missing items in the final report. Do not claim an exact
@@ -104,17 +104,55 @@ The Brewfile includes Claude Code, Codex, Pi and Grok. Droid uses a separate
 current publisher instructions if Droid is needed. Check the commands:
 
 ```sh
-command -v claude codex pi grok droid
-claude --version
-codex --version
-droid --version
+for tool in claude codex opencode grok pi devin droid hermes omp herdr no-mistakes treehouse gh-axi; do
+  if command -v "$tool" >/dev/null 2>&1; then
+    "$tool" --version
+  else
+    printf "%s: missing\n" "$tool"
+  fi
+done
 ```
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails. On 1 December 2026 the Studio reported Claude
-Code 2.1.333, Droid 1.24.0 and Herdr 0.9.5. These are observations, not
-pinned versions. Record installed versions and explain any differences.
+any package that still fails. Compare installed versions with the 4 December Studio inventory below. These
+are observations, not pinned versions. Record differences and missing tools.
+
+### Studio version inventory
+
+The Studio reported these versions on 4 December 2026. An installer can select
+a newer release. The versions alone do not prove matching configuration.
+
+| Tool | Studio version |
+| --- | --- |
+| Claude Code | 2.1.336 |
+| Codex | 0.174.0 |
+| OpenCode | 2.4.4 |
+| Grok | 2.0.9, public 1.0.100 |
+| Pi | 1.8.0 |
+| Devin CLI | 3000.14.30821 |
+| Droid | 1.26.0 |
+| Hermes Agent | 0.23.6 |
+| Oh My Pi | 19.4.3 |
+| Herdr | 0.9.5 |
+| no-mistakes | 1.106.1 |
+| treehouse | 3.1.8 |
+| gh-axi | 0.1.53 |
+
+The Studio update log recorded failed Grok and Devin updates. OpenCode stopped
+at an interactive install prompt. Do not treat that update as successful.
+The Studio has Herdr pinned in Homebrew. The Brewfile installs the current
+formula and does not pin a version. Compare the version before pinning it.
+
+### Agent configuration
+
+The dotfiles installer links shared instructions for Codex, OpenCode and Grok.
+It preserves existing Claude instructions. It does not recreate each agent's
+settings, extensions, hooks, plugins, authentication or local state. Review
+those settings on both Macs for Claude, Codex, OpenCode, Grok, Pi, Devin,
+Droid and Hermes. Restore needed settings through each tool's supported setup.
+Do not copy credentials, session files, logs or machine-specific paths. Record
+every setting that cannot be checked.
 
 **STOP:** Ask the person to run `claude` and `codex` and complete each login.
 Do not enter credentials for them. Check `claude auth status` and
@@ -125,9 +163,9 @@ Check `vercel whoami` and `supabase projects list`. A successful project list
 can be empty. If a login or access check fails, report it and ask the person
 to resolve account access. Do not capture or print tokens.
 
-The Studio also uses other harnesses. Follow the publisher links in
+The Studio also uses other agent tools. Follow the publisher links in
 [the harness table](docs/claude-code-on-a-new-mac.md#2-what-to-install) for
-Oh My Pi, Devin, Hermes, T3 Code and Muse. Check each command in that table.
+OpenCode, Oh My Pi, Devin, Hermes, T3 Code and Muse. Check each command in that table.
 Report any unavailable installer, login, or missing command as incomplete.
 Do not claim these tools are installed because the Brewfile passed.
 
@@ -142,6 +180,8 @@ Select the harnesses in use when prompted. Expected: the installer reports
 success. Check `~/.agents/skills` and each selected harness's skills directory.
 Check for `SKILL.md` in the installed kstack skills and `asd-ste100`. If a
 skill is absent, inspect the installer output and retry. Report remaining gaps.
+Compare the installed skill names and versions with the Studio. The kstack
+installation alone does not restore every custom or plugin skill. Report gaps.
 Do not remove or replace custom skills without the person's instruction.
 
 Configure the status line, plugins, MCP servers and hooks using
@@ -199,7 +239,7 @@ remote access. Inspect the Studio for an existing FirstMate session first. If no
 the person to start one on the Studio. In its terminal, enter `herdr` and then
 `fm`, as described in
 [FirstMate and Herdr](docs/claude-code-on-a-new-mac.md#6-firstmate-and-herdr).
-Do not start a new local fleet on the MacBook. If remote access or an existing
+Do not start a new local fleet on the Mac Pro. If remote access or an existing
 session is unavailable, stop and ask the person how to connect. Do not create
 a replacement fleet. Confirm the session's host before giving it project work.
 
@@ -262,7 +302,7 @@ In Rex, press `Ctrl+A`, release it, then press the next key.
 that owns the session, enter `herdr`, then run `fm` inside Herdr if you need to
 open FirstMate. Herdr keeps `Ctrl+B`, then `h/j/k/l` for focus, `"` and `%` for
 splits, `c` and `&` for tabs, `w` for the workspace picker, `g` for goto, and
-`y` for copy mode. Follow the remote-control instructions above on the MacBook.
+`y` for copy mode. Follow the remote-control instructions above on the Mac Pro.
 
 **FirstMate with the Rex backend.** Use this mode only for a FirstMate home
 that the person approved to run on the Rex server's Mac. Open a plain local

@@ -23,8 +23,8 @@ brew "ffmpeg-full"
 brew "gh"
 # Audit git repos for secrets
 brew "gitleaks"
-# Herdr 0.9.5 was installed on the Studio on 2026-12-01.
-# Homebrew installs the current release, not a pinned version.
+# See INSTALL-WITH-AN-AGENT.md for the Studio version inventory and pin status.
+# Homebrew installs the current release here, without pinning it.
 brew "herdr"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
@@ -64,7 +64,6 @@ brew "zsh-syntax-highlighting"
 brew "supabase/tap/supabase", trusted: true
 # Command-line tools for building and debugging Android apps
 cask "android-commandlinetools"
-# Claude Code 2.1.333 was installed on the Studio on 2026-12-01.
 # The cask installs the current release, not a pinned version.
 cask "claude-code@latest"
 cask "font-hack-nerd-font"
@@ -79,7 +78,7 @@ cask "lm-studio"
 cask "opensuperwhisper"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
-# Droid 1.24.0 uses the Factory installer, not this Brewfile.
+# Droid uses the Factory installer, not this Brewfile.
 # See https://docs.factory.com/droid-cli/quickstart
 # Rex Beta has no official Homebrew cask. Download it from Superlogical:
 # https://www.superlogical.com/rex/docs/installation
