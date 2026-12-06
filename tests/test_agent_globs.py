@@ -175,6 +175,8 @@ class AgentGlobsTest(unittest.TestCase):
             result = self.install()
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(dest.readlink(), REPO / "home/.config/rex/init.lua")
+            theme = self.home / ".config/rex/themes/catppuccin-mocha"
+            self.assertEqual(theme.readlink(), REPO / "home/.config/rex/themes/catppuccin-mocha")
 
         backups = list(dest.parent.glob("init.lua.pre-dotfiles-*"))
         self.assertEqual(len(backups), 1)

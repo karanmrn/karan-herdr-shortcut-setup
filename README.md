@@ -26,7 +26,8 @@ home/.zshenv                       noninteractive shell PATH
 home/.zshrc                        shell: aliases, prompt, fm entry point
 home/.config/wezterm/wezterm.lua   WezTerm: rose-pine-moon look
 home/.config/ghostty/config        Ghostty: same look
-home/.config/rex/init.lua          Rex: WezTerm shortcuts and FirstMate launcher
+home/.config/rex/init.lua          Rex: Herdr shortcuts (ctrl+b prefix)
+home/.config/rex/themes/           Rex: Catppuccin Mocha theme, as in Herdr
 home/.config/herdr/config.toml     herdr: tmux-style keybindings (ctrl+b prefix)
 home/.config/starship.toml         prompt format
 home/.claude/skills/               Claude Code skills published from this Mac
