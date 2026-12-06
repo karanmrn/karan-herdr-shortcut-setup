@@ -21,6 +21,7 @@ agent_panel_sort = "spaces"
 # Row 1: state icon, workspace label coloured by fleet role, tab.
 # Row 2: harness id coloured per harness, then the $role metadata token that
 #        firstmate reports with `herdr pane report-metadata <pane> --source firstmate --token role=<role>`.
+#        The model display plugin adds the Codex model to the harness label.
 # Row 3: terminal title, dimmed, so the task reads at a glance.
 [ui.sidebar.agents]
 row_gap = 0
