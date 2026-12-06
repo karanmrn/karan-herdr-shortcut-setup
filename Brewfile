@@ -1,6 +1,8 @@
 tap "cirruslabs/cli", trusted: { formulae: ["tart"] }
 tap "owo-network/brew"
 tap "supabase/tap"
+# Simple, modern, secure file encryption
+brew "age"
 # Code searching, linting, rewriting
 brew "ast-grep"
 # Microsoft Azure CLI 2.0
@@ -80,8 +82,9 @@ cask "opensuperwhisper"
 cask "wezterm"
 # Droid uses the Factory installer, not this Brewfile.
 # See https://docs.factory.com/droid-cli/quickstart
-# Rex Beta has no official Homebrew cask. Download it from Superlogical:
+# The Studio runs Rex Beta from Superlogical, not from Homebrew:
 # https://www.superlogical.com/rex/docs/installation
+# The rex-app cask installs stable Rex. It is not part of this snapshot.
 uv "arize-ax-cli"
 uv "browser-use"
 uv "mempalace"

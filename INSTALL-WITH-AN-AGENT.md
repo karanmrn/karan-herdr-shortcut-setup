@@ -115,32 +115,33 @@ done
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails. Compare installed versions with the 4 December Studio inventory below. These
+any package that still fails. Compare installed versions with the 6 December Studio inventory below. These
 are observations, not pinned versions. Record differences and missing tools.
 
 ### Studio version inventory
 
-The Studio reported these versions on 4 December 2026. An installer can select
+The Studio reported these versions on 6 December 2026. An installer can select
 a newer release. The versions alone do not prove matching configuration.
 
 | Tool | Studio version |
 | --- | --- |
-| Claude Code | 2.1.336 |
+| Claude Code | 2.1.337 |
 | Codex | 0.174.0 |
-| OpenCode | 2.4.4 |
-| Grok | 2.0.9, public 1.0.100 |
+| OpenCode | 2.4.5 |
+| Grok | 1.0.104 alpha, the first `grok` on `PATH` |
 | Pi | 1.8.0 |
-| Devin CLI | 3000.14.30821 |
-| Droid | 1.26.0 |
+| Devin CLI | 3000.16.16 |
+| Droid | 1.28.0 |
 | Hermes Agent | 0.23.6 |
-| Oh My Pi | 19.4.3 |
+| Oh My Pi | 19.4.4 |
 | Herdr | 0.9.5 |
 | no-mistakes | 1.106.1 |
 | treehouse | 3.1.8 |
 | gh-axi | 0.1.53 |
+| Rex Beta | 1.0.1, build 2304 |
 
-The Studio update log recorded failed Grok and Devin updates. OpenCode stopped
-at an interactive install prompt. Do not treat that update as successful.
+The 5 December Studio update log recorded failed Grok, Devin and OpenCode
+updates. Do not treat those updates as successful.
 The Studio has Herdr pinned in Homebrew. The Brewfile installs the current
 formula and does not pin a version. Compare the version before pinning it.
 
@@ -250,21 +251,28 @@ a replacement fleet. Confirm the session's host before giving it project work.
 This is a layout preview generated from this repo config. The sidebar shows
 example agent rows. The top bar shows example tabs. The main pane shows
 placeholder text. The labels and session contents do not depict a live fleet.
-Herdr supplies agent names. The config retains its `cursor` match for the
+Herdr supplies agent names. The Herdr config retains its `cursor` match for the
 Grok Build colour, so it cannot rename the displayed agent token.
 
-1. Check for `/Applications/Rex Beta.app`. If it is absent, use the
+Rex on the Studio looks and works like Herdr. The keys use Herdr's `Ctrl+B`
+prefix. The look copies Herdr's Catppuccin theme and the WezTerm font.
+
+1. Check for `/Applications/Rex Beta.app` or `/Applications/Rex.app`. The
+   Studio runs Rex Beta 1.0.1 from the
    [Superlogical download page](https://www.superlogical.com/rex/docs/installation).
-   Rex Beta requires beta access and has no official Homebrew cask.
-   **STOP:** Ask the person to sign in to the beta and approve any macOS prompts.
-2. Run `~/.dotfiles-karan/install.sh` to link `~/.config/rex/init.lua`. The
-   installer backs up any existing file. Review and merge any custom bindings
-   from the backup before reloading. Keep the backup. If the server uses
-   `XDG_CONFIG_HOME` or `REX_CONFIG`, use **Copy Config File Path** in Rex to
-   find the active file and merge the bindings there.
+   Rex Beta requires beta access. The `rex-app` Homebrew cask installs stable
+   Rex. **STOP:** Ask the person which Rex to install. Ask them to sign in and
+   approve any macOS prompts.
+2. Run `~/.dotfiles-karan/install.sh`. It links `~/.config/rex/init.lua` and
+   `~/.config/rex/themes/catppuccin-mocha`. The installer backs up any existing
+   file. Review and merge any custom bindings from the backup before reloading.
+   Keep the backup. If the server uses `XDG_CONFIG_HOME` or `REX_CONFIG`, use
+   **Copy Config File Path** in Rex to find the active file and merge the
+   bindings there.
 3. Open a local Rex tab. Check the config and reload it on the server's Mac.
-   The Studio had Rex Beta installed on 1 December 2026, but its default
-   config path was absent. Do not claim its live shortcuts matched this file.
+   On 6 December 2026 the Studio's `~/.config/rex/init.lua` matched this
+   repo's file, apart from its header comments. The Studio file is a copy,
+   not a link.
 
    ```sh
    rex_cli="${REX_BIN_DIR:?Open a local Rex tab first}/rex"
@@ -273,36 +281,62 @@ Grok Build colour, so it cannot rename the displayed agent token.
    "$rex_cli" --autostart=false keymap
    ```
 
-4. Set the terminal font in **Settings > Terminal > Typography**. Use
-   `JetBrainsMono Nerd Font` at 14 pt to match WezTerm, or `Hack Nerd Font`
-   at 15 pt to match Ghostty. Use **Import Theme File** in the Rex command
-   palette to import the Ghostty `Rose Pine Moon` theme. The Ghostty app
-   includes it at `/Applications/Ghostty.app/Contents/Resources/ghostty/themes/Rose Pine Moon`.
-   Select the imported theme under **Settings > Themes** for your appearance.
-   For the WezTerm layout, set the toolbar to **Below** and use padding of
-   14 pt horizontally and 12 pt vertically. Rex uses its own glass effects.
+4. Use **Import Theme File** in the Rex command palette to import
+   `~/.config/rex/themes/catppuccin-mocha`. Importing the theme also selects
+   it. Then set these Rex settings by hand:
+
+   | Rex setting | Value | Herdr or WezTerm source |
+   | --- | --- | --- |
+   | Appearance | Dark | Herdr `auto_switch = false` |
+   | Style, Tint | Glass, on | Herdr chrome in theme colours |
+   | Terminal font and size | `JetBrainsMono Nerd Font`, 14 pt | WezTerm font |
+   | Line height | 8 | WezTerm `line_height = 1.08` |
+   | Pane padding | 14 pt horizontal, 12 pt vertical | WezTerm `window_padding` |
+   | Toolbar layout | Left | Herdr sidebar on the left |
+   | Pane headers | Hidden | Herdr panes have no title bar |
+   | Tab activity, Idle in Activity | On, on | Herdr agent rows with a state |
+   | Tab icon colour | Always | Herdr agent colours |
+   | Activity list | By session | Herdr `agent_panel_sort = "spaces"` |
+
 5. Open a fresh shell tab. Leave **Settings > Terminal > Shell > Startup command**
    empty if the macOS login shell is `/bin/zsh`. Otherwise set the startup
    command to `/bin/zsh -l`. Check `ps -p $$ -o comm=` for `zsh`. Check `type fm`
    and `command -v starship` for the FirstMate function and prompt command.
    The installed zsh files load Starship and `~/.config/starship.toml`.
 
-In Rex, press `Ctrl+A`, release it, then press the next key.
+In Rex, press `Ctrl+B`, release it, then press the next key. Press `Ctrl+B`
+then `?` to see the keys that can follow. Rex's own `Cmd` shortcuts still work.
 
-| Next key | Rex action |
-| --- | --- |
-| `\|` or `-` | Split right or down |
-| `h`, `j`, `k`, `l` | Focus the pane to the left, below, above, or to the right |
-| `z` or `c` | Zoom the pane or open a tab |
-| `Space` or `d` | Open the command palette or pick a model from `devin models` |
-| `Ctrl+A` | Send one `Ctrl+A` to the shell |
-| `f` | Open a FirstMate tab with the Rex backend |
+| Next key | Rex action | Herdr action |
+| --- | --- | --- |
+| `h`, `j`, `k`, `l` | Focus the pane to the left, below, above, or to the right | Same |
+| `Tab` or `Shift+Tab` | Focus the next or previous pane | Same |
+| `Shift+H/J/K/L` | Move the pane past its neighbour in that direction | Swap panes |
+| `"` or `%` | Split down or right | Same |
+| `z`, `x` or `Shift+P` | Zoom, close or rename the pane | Same |
+| `r` | Resize mode. Use `h/j/k/l` or arrows, `=` to balance, `Esc` or `Enter` to leave | Same |
+| `y` | Copy mode | Same |
+| `c` or `&` | Open or close a tab | Same |
+| `n`, `p` or `1` to `9` | Next, previous or numbered tab | Same |
+| `Shift+T` | Rename the tab | Same |
+| `w` or `g` | Session picker, or go to an agent or terminal | Workspace picker or goto |
+| `o` | Open the Activity list of agents that want attention | Jump to the notification target |
+| `Shift+N/W/D` | New, rename or close a session | Same, for workspaces |
+| `b` or `a` | Toggle the sidebar, or switch it between sessions and agents | Toggle the sidebar |
+| `s` or `Shift+R` | Open settings or reload the config | Same |
+| `q` | Close the window. Sessions keep running. | Detach |
+| `Ctrl+B` | Send one `Ctrl+B` to the program | Not applicable |
 
-**Herdr inside Rex.** Use Rex as the terminal for a Herdr session. On the host
-that owns the session, enter `herdr`, then run `fm` inside Herdr if you need to
-open FirstMate. Herdr keeps `Ctrl+B`, then `h/j/k/l` for focus, `"` and `%` for
-splits, `c` and `&` for tabs, `w` for the workspace picker, `g` for goto, and
-`y` for copy mode. Follow the remote-control instructions above on the Mac Pro.
+The `"`, `%`, `&` and `?` keys are written as `shift+'`, `shift+5`, `shift+7`
+and `shift+/` in `init.lua`. Those are the US-layout keys. Rex shows one
+sidebar list at a time, so `Ctrl+B` then `a` switches between sessions and
+agents. Rex has no equivalent for Herdr's scrollback editor, worktree key,
+plugins or agent integrations.
+
+**Herdr inside Rex.** Rex now takes the `Ctrl+B` prefix. To send a Herdr key,
+press `Ctrl+B` twice, then the Herdr key. On the host that owns the session,
+enter `herdr`, then run `fm` inside Herdr if you need to open FirstMate.
+Follow the remote-control instructions above on the Mac Pro.
 
 **FirstMate with the Rex backend.** Use this mode only for a FirstMate home
 that the person approved to run on the Rex server's Mac. Open a plain local
@@ -316,12 +350,11 @@ rex_cli="${REX_BIN_DIR:?Open a local Rex tab first}/rex"
 "$rex_cli" --autostart=false whoami --json | jq -r '.endpoint'
 ```
 
-Run `FM_BACKEND=rex fm` for one launch, or use **FirstMate: Launch with Rex
-Backend** in the command palette. To select Rex for the approved FirstMate
-home, set its `config/backend` to the single word `rex` and run `fm` in a
-plain Rex tab. An explicit `FM_BACKEND` takes precedence over the file. With
-both unset, FirstMate detects a native Rex tab. For setup and an authorised
-test task, see [FirstMate's Rex backend guide](https://github.com/karanmrn/firstmate/blob/main/docs/rex-backend.md).
+Run `FM_BACKEND=rex fm` in a plain Rex tab for one launch. To select Rex for
+the approved FirstMate home, set its `config/backend` to the single word `rex`
+and run `fm` in a plain Rex tab. An explicit `FM_BACKEND` takes precedence over
+the file. With both unset, FirstMate detects a native Rex tab. For setup and an
+authorised test task, see [FirstMate's Rex backend guide](https://github.com/karanmrn/firstmate/blob/main/docs/rex-backend.md).
 
 #### Rex not behaving like the Mac Studio
 
@@ -332,12 +365,11 @@ test task, see [FirstMate's Rex backend guide](https://github.com/karanmrn/first
    `readlink ~/.config/starship.toml`. Open a new zsh tab after fixing the links.
 3. **Check the shortcuts.** Validate and reload the active `init.lua`. Check
    `keymap` for the file's bindings. Use **Change Shortcut…** in Rex to check
-   shortcuts saved in the app. Those take precedence over the file. If Herdr's
-   `Ctrl+B` fails, remove any Rex binding that uses that prefix. If the Devin
-   picker fails, check `~/.local/bin/devin models` and use the current Rex Beta build.
-4. **Check the appearance.** Confirm the correct Nerd Font, point size, and
-   theme for the current light or dark appearance. The font and theme are
-   Rex app settings. The Lua file installs shortcuts and launch actions.
+   shortcuts saved in the app. Those take precedence over the file. If a Herdr
+   key does nothing inside Rex, press `Ctrl+B` twice before the key.
+4. **Check the appearance.** Confirm the imported `catppuccin-mocha` theme and
+   each setting in the table in step 4. The font and theme are Rex app
+   settings. The Lua file installs shortcuts only.
 5. **Check the backend.** If `fm` picks Herdr in a plain Rex tab, check the
    shell for an inherited `FM_BACKEND=herdr` and check `config/backend` in
    the intended FirstMate home. Start a fresh tab after fixing stale shell

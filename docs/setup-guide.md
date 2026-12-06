@@ -64,7 +64,7 @@ There are TWO independent pane systems running, with different leader keys:
 | Split down | `Ctrl+A` then `-` | `Ctrl+B` then `"` |
 | Move | `Ctrl+A` then `h/j/k/l` | `Ctrl+B` then `h/j/k/l` |
 | New tab | `Ctrl+A` then `c` | `Ctrl+B` then `c` |
-| Zoom pane full-screen | `Ctrl+A` then `z` | not available |
+| Zoom pane full-screen | `Ctrl+A` then `z` | `Ctrl+B` then `z` |
 | Send a literal Ctrl+A | `Ctrl+A` twice | - |
 
 Movement is `h/j/k/l` in both, so the habit transfers. Only the leader differs.
@@ -72,9 +72,8 @@ Movement is `h/j/k/l` in both, so the habit transfers. Only the leader differs.
 **Use `Ctrl+B` (herdr) for anything agent-related.** herdr is what FirstMate uses
 to open worker panes and what it can see. WezTerm's own panes are invisible to it.
 
-`Ctrl+A` then `z` (zoom) is the one genuinely useful extra - it expands the
-current pane to fill the window, press again to restore. Good for reading long
-output without closing a split.
+Zoom (`z` after either leader) expands the current pane to fill the window.
+Press it again to restore. Good for reading long output without closing a split.
 
 ## herdr (panes and workspaces inside the terminal)
 
