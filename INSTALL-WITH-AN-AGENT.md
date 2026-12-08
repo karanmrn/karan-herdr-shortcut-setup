@@ -115,20 +115,21 @@ done
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails. Compare installed versions with the 6 December Studio inventory below. These
-are observations, not pinned versions. Record differences and missing tools.
+any package that still fails. Compare installed versions with the 8 December
+Studio inventory below. These are observations, not pinned versions. Record
+differences and missing tools.
 
 ### Studio version inventory
 
-The Studio reported these versions on 6 December 2026. An installer can select
+The Studio reported these versions on 8 December 2026. An installer can select
 a newer release. The versions alone do not prove matching configuration.
 
 | Tool | Studio version |
 | --- | --- |
 | Claude Code | 2.1.337 |
 | Codex | 0.174.0 |
-| OpenCode | 2.4.5 |
-| Grok | 1.0.104 alpha, the first `grok` on `PATH` |
+| OpenCode | 2.4.6 |
+| Grok | 1.0.104 stable, the first `grok` on `PATH` |
 | Pi | 1.8.0 |
 | Devin CLI | 3000.16.16 |
 | Droid | 1.28.0 |
@@ -140,8 +141,6 @@ a newer release. The versions alone do not prove matching configuration.
 | gh-axi | 0.1.53 |
 | Rex Beta | 1.0.1, build 2304 |
 
-The 5 December Studio update log recorded failed Grok, Devin and OpenCode
-updates. Do not treat those updates as successful.
 The Studio has Herdr pinned in Homebrew. The Brewfile installs the current
 formula and does not pin a version. Compare the version before pinning it.
 
