@@ -115,31 +115,35 @@ done
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails. Compare installed versions with the 8 December
+any package that still fails. Compare installed versions with the 10 December
 Studio inventory below. These are observations, not pinned versions. Record
 differences and missing tools.
 
 ### Studio version inventory
 
-The Studio reported these versions on 8 December 2026. An installer can select
+The Studio reported these versions on 10 December 2026. An installer can select
 a newer release. The versions alone do not prove matching configuration.
 
 | Tool | Studio version |
 | --- | --- |
-| Claude Code | 2.1.337 |
-| Codex | 0.174.0 |
-| OpenCode | 2.4.6 |
+| Claude Code | 2.1.341 |
+| Codex | 0.175.0 |
+| OpenCode | 2.5.1 |
 | Grok | 1.0.104 stable, the first `grok` on `PATH` |
-| Pi | 1.8.0 |
-| Devin CLI | 3000.16.16 |
-| Droid | 1.28.0 |
-| Hermes Agent | 0.23.6 |
-| Oh My Pi | 19.4.4 |
+| Pi | 1.9.0 |
+| Devin CLI | 3000.17.16 |
+| Droid | 1.31.0 |
+| Hermes Agent | 1.0.0, install stamp |
+| Oh My Pi | 19.4.11 |
 | Herdr | 0.9.5 |
 | no-mistakes | 1.106.1 |
 | treehouse | 3.1.8 |
 | gh-axi | 0.1.53 |
 | Rex Beta | 1.0.1, build 2304 |
+
+The global npm package for Grok is 1.0.106. The first `grok` on `PATH` reports
+1.0.104. Hermes did not return a version during the check. Its install stamp
+reports 1.0.0.
 
 The Studio has Herdr pinned in Homebrew. The Brewfile installs the current
 formula and does not pin a version. Compare the version before pinning it.
