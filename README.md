@@ -82,8 +82,9 @@ or copy private data. Review the optional package list before installing it.
 10. Open a new terminal, start Herdr, and run `fm` inside it. Check the sidebar,
     keyboard shortcuts, and agent integrations on the new machine.
 
-The Brewfile is a Studio snapshot from 24 November 2026. Cursor extensions were
-excluded because the local Cursor CLI could not find an IDE installation.
+The Brewfile began as a Studio snapshot from 24 November 2026 and has later
+updates. Cursor extensions were excluded because the local Cursor CLI could
+not find an IDE installation.
 The package list does not include every tool installed outside Homebrew, npm,
 or uv. The guide lists additional tools and sign-in steps. Herdr session
 snapshots, logs, plugin state, runner registrations, and credentials are local

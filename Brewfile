@@ -17,6 +17,8 @@ brew "colima"
 brew "coreutils"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
+# Lean version manager
+brew "elan-init"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Play, record, convert, and stream many audio and video codecs
