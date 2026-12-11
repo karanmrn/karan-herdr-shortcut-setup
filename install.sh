@@ -72,6 +72,25 @@ link ".codex/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
 link ".config/opencode/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
 link ".grok/AGENTS.md" "$REPO/home/.config/agents/AGENTS.md"
 
+# Shared agent guides (SOUL.md, VOICE.md, USER.md) live in a private repo.
+# The shared AGENTS.md tells every agent to read them from ~/.config/agents/.
+GUIDES_REPO="karanmrn/prompt-mastery"
+GUIDES_DIR="${PROMPT_MASTERY_DIR:-$HOME/.prompt-mastery}"
+if [ -d "$GUIDES_DIR/.git" ]; then
+  if git -C "$GUIDES_DIR" pull --ff-only --quiet; then
+    echo "ok     $GUIDES_DIR (updated)"
+  else
+    echo "warn   $GUIDES_DIR could not fast-forward; left as is"
+  fi
+elif command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  gh repo clone "$GUIDES_REPO" "$GUIDES_DIR" -- --quiet && echo "clone  $GUIDES_DIR"
+else
+  echo "skip   agent guides: run 'gh auth login', then re-run install.sh"
+fi
+for guide in SOUL VOICE USER; do
+  link ".config/agents/$guide.md" "$GUIDES_DIR/$guide.md"
+done
+
 echo
 echo "Done. Open a new terminal tab to pick up shell changes."
 echo "Optional: brew bundle install --file=$REPO/Brewfile"
@@ -81,3 +100,4 @@ echo
 echo "Not handled here (by design):"
 echo "  - ~/.config/secrets/claudex.env  recreate by hand, never commit"
 echo "  - cmux appearance               set in cmux Settings"
+echo "  - Hermes                        add a pointer to ~/.config/agents/*.md in ~/.hermes/SOUL.md"
