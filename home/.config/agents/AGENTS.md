@@ -8,6 +8,22 @@ Source of truth: `~/.dotfiles-karan/home/.config/agents/AGENTS.md`
 
 ---
 
+## Working with Karan (SOUL.md, VOICE.md, USER.md)
+
+At the start of every session, read these three files and follow them:
+
+- `~/.config/agents/SOUL.md`: who you are, what you value, red lines.
+- `~/.config/agents/VOICE.md`: how to talk to Karan.
+- `~/.config/agents/USER.md`: who Karan is and what his phrases mean.
+
+The current request and project rules win over them. The files live in the private repo karanmrn/prompt-mastery.
+
+@~/.config/agents/SOUL.md
+@~/.config/agents/VOICE.md
+@~/.config/agents/USER.md
+
+---
+
 ## Writing
 
 - Never use the em dash. Use a plain dash instead.
