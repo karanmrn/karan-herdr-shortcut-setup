@@ -68,17 +68,19 @@ or copy private data. Review the optional package list before installing it.
 9. The Studio uses the reviewr Herdr plugin. To restore it on the new Mac, run
    `herdr plugin install persiyanov/herdr-reviewr --ref aede1794248fbfc3fc8f45ff77977a718aadbef0`.
    The plugin builds its own executable. Review its source before installing it.
-   To show Codex models in the Herdr sidebar, install the model display plugin
-   and set up its Codex hooks:
+   To show model names in the Herdr sidebar, install the model display plugin.
+   Set up the Codex and Claude hooks, then link the local launch model plugin:
 
    ```sh
    herdr plugin install pdalinis/herdr-disp-model --ref 48a4b9490f71d2d818db145564ca6c31fc2805fa
    herdr plugin action invoke dev.pdalinis.model-display.setup-codex
+   herdr plugin action invoke dev.pdalinis.model-display.setup-claude
+   herdr plugin link "$HOME/.dotfiles-karan/home/.config/herdr/plugins-local/launch-model"
    ```
 
-   Review and trust the hooks in Codex when prompted. Restart Codex sessions
-   to load the hooks. The model appears after a turn starts. Herdr 0.9.0 or
-   later and Python 3 are required.
+   Review and trust the hooks when prompted. Restart agent sessions to load the
+   hooks. The model appears after a turn starts. The local plugin also reads
+   launch arguments when hooks are off. Herdr 0.9.0 or later and Python 3 are required.
 10. Open a new terminal, start Herdr, and run `fm` inside it. Check the sidebar,
     keyboard shortcuts, and agent integrations on the new machine.
 
