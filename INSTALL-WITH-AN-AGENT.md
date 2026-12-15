@@ -121,7 +121,7 @@ differences and missing tools.
 
 ### Studio version inventory
 
-The Studio reported these versions on 15 December 2026, except where noted.
+The Studio reported these versions on 15 December 2026.
 An installer can select a newer release. Versions alone do not prove matching configuration.
 
 | Tool | Studio version |
@@ -133,7 +133,7 @@ An installer can select a newer release. Versions alone do not prove matching co
 | Pi | 1.10.0 |
 | Devin CLI | 3000.17.20 |
 | Droid | 1.33.0 |
-| Hermes Agent | 1.0.0, 10 December install stamp |
+| Hermes Agent | 1.0.4 |
 | Oh My Pi | 19.6.1 |
 | Herdr | 0.9.5 |
 | no-mistakes | 1.106.1 |
@@ -142,7 +142,6 @@ An installer can select a newer release. Versions alone do not prove matching co
 | Rex Beta | 1.0.1, build 2304 |
 
 The global npm package and the first `grok` on `PATH` both report 1.0.112.
-Hermes was not checked in this inventory. Its earlier install stamp reported 1.0.0.
 
 The Studio has Herdr pinned in Homebrew. The Brewfile installs the current
 formula and does not pin a version. Compare the version before pinning it.
