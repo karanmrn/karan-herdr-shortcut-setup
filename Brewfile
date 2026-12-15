@@ -1,3 +1,4 @@
+tap "anthropics/tap"
 tap "cirruslabs/cli", trusted: { formulae: ["tart"] }
 tap "owo-network/brew"
 tap "supabase/tap"
@@ -25,6 +26,8 @@ brew "ffmpeg"
 brew "ffmpeg-full"
 # GitHub command-line tool
 brew "gh"
+# Git extension for versioning large files
+brew "git-lfs"
 # Audit git repos for secrets
 brew "gitleaks"
 # See INSTALL-WITH-AN-AGENT.md for the Studio version inventory and pin status.
@@ -68,6 +71,8 @@ brew "zsh-syntax-highlighting"
 brew "supabase/tap/supabase", trusted: true
 # Command-line tools for building and debugging Android apps
 cask "android-commandlinetools"
+# CLI for the Claude Platform
+cask "anthropics/tap/ant", trusted: true
 # The cask installs the current release, not a pinned version.
 cask "claude-code@latest"
 cask "font-hack-nerd-font"
