@@ -115,26 +115,26 @@ done
 
 If Codex is missing, run `npm install -g @openai/codex`. If Claude is missing,
 run `brew install --cask claude-code@latest`. Check the commands again. Report
-any package that still fails. Compare installed versions with the 15 December
+any package that still fails. Compare installed versions with the 18 December
 Studio inventory below. These are observations, not pinned versions. Record
 differences and missing tools.
 
 ### Studio version inventory
 
-The Studio reported these versions on 15 December 2026.
+The Studio reported these versions on 18 December 2026.
 An installer can select a newer release. Versions alone do not prove matching configuration.
 
 | Tool | Studio version |
 | --- | --- |
-| Claude Code | 2.1.347 |
-| Codex | 0.177.4 |
-| OpenCode | 2.5.1 |
+| Claude Code | 2.1.352 |
+| Codex | 0.178.0 |
+| OpenCode | 2.6.1 |
 | Grok | 1.0.112, the first `grok` on `PATH` |
 | Pi | 1.10.0 |
 | Devin CLI | 3000.17.20 |
 | Droid | 1.33.0 |
 | Hermes Agent | 1.0.4 |
-| Oh My Pi | 19.6.1 |
+| Oh My Pi | 19.7.0 |
 | Herdr | 0.9.5 |
 | no-mistakes | 1.106.1 |
 | treehouse | 3.1.8 |
