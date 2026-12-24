@@ -124,3 +124,10 @@ This preference replaces the previous caveman style.
 - Use numbered steps for procedures with three or more actions.
 - Keep creative and marketing copy in the product's established voice.
 - Do not claim certified ASD-STE100 dictionary compliance.
+
+## Machine name on T3 Code threads
+
+Karan works across two Macs and must see which one a thread runs on. In your first
+turn of a T3 Code thread, run `scutil --get ComputerName`. Then rename the thread with
+`t3_thread_update` so that the title starts with "Studio: " or "MacBook: ". Skip
+subagent threads and titles that already have it.
