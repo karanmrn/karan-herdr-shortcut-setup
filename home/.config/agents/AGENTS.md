@@ -44,6 +44,15 @@ The current request and project rules win over them. The files live in the priva
 - Always start by reproducing the bug end-to-end, as closely to how a real user
   would hit it as possible. This confirms you found the real cause, so the fix
   actually works.
+- When you correct an agent mistake, fix the cause in scope. Find the earliest
+  reliable check for the whole class of error. Prefer a design that rules it
+  out, then a type, lint rule or focused behaviour test. Reuse existing checks.
+- Show the same check failing for the original reason before the fix and
+  passing afterwards. Check a valid case too. If a replay is unsafe or
+  impossible, state the gap. Follow project rules for keeping tests and CI.
+- Keep human tradeoffs in project guidance. Remove a redundant reminder only
+  when the check covers it and editing that guidance is in scope. Keep the
+  reason, exceptions and approval boundaries.
 
 ## Quality bar
 
