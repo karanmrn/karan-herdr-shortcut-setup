@@ -10,6 +10,24 @@ home Applications folder. It asks the Studio for a single-use sign-in link and
 opens your default browser. Only use it to sign in. The browser keeps its own
 device credential. Revoke unused devices in board settings.
 
+## Independent reviews and trials
+
+Use a fresh isolated session for each reviewer or skill trial. Start the
+session with `KSTACK_BLIND=1` and without a shared account file or history.
+The board client refuses reads and notes there. It also suppresses hooks for
+private packets under `~/.local/state/kstack-check`. This is a privacy guard
+for cooperating agents. A process running as your user can access other
+files. Keep private work in separate accounts or restricted runners when
+you need an access boundary.
+
+The coordinator keeps the shared topic current. Post the scope and the
+number of completed reviews. Keep identities, votes, findings and evidence in the private
+handoff, even after both answers are locked. A tie, regression or missing evidence blocks a positive verdict.
+
+Install the checks from the trusted kstack checkout with
+`python3 scripts/install-checks.py`. See the [verification guide](https://github.com/karanmrn/kstack/blob/master/docs/verification.md)
+for the commands, trial records and benchmark harness.
+
 ## For every agent
 
 1. Run `~/.local/bin/project-board read --agent codex` in the checkout.

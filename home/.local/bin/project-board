@@ -69,11 +69,18 @@ def queue(item):
     tmp.replace(target)
 
 
+def blind(cwd):
+    private = (HOME / '.local/state/kstack-check').resolve()
+    return os.getenv('KSTACK_BLIND') == '1' or Path(cwd).resolve().is_relative_to(private)
+
+
 def hook(agent, event):
     phase = PHASES.get(str(event.get('hook_event_name') or event.get('event') or '').lower())
     if not phase:
         return
     cwd = event.get('cwd') or next(iter(event.get('workspace_roots') or []), None) or os.getcwd()
+    if blind(os.getcwd()) or blind(cwd):
+        return
     slug = project(cwd, os.getenv('PROJECT_BOARD_PROJECT'))
     sid = event.get('session_id') or event.get('conversation_id') or event.get('sessionId') or 'unknown'
     call = event.get('tool_use_id') or event.get('tool_call_id') or event.get('call_id')
@@ -195,6 +202,8 @@ def main():
             BASE.mkdir(mode=0o700, parents=True, exist_ok=True)
             (BASE / 'hook-error').write_text(type(exc).__name__)
         return
+    if blind(os.getcwd()):
+        raise SystemExit('Board access is disabled during blind work. Report to the coordinator privately.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('read','note','worker','status'))
     parser.add_argument('text', nargs='?')

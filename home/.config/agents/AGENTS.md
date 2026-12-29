@@ -39,6 +39,29 @@ The current request and project rules win over them. The files live in the priva
   verifiers, or automation unless the direct path exposes a concrete blocker or
   repeated need that justifies it.
 
+## Independent verification
+
+- Run `~/.local/bin/kstack-check plan` from the repository root after committing.
+  Recheck the final commit. Keep each project's own checks and approval rules.
+- For blind work, start a fresh isolated session with `KSTACK_BLIND=1`.
+  Give each reviewer only their neutral packet. Never read the board, history,
+  other answers or scores there. This exception takes priority over board
+  instructions. The coordinator posts only aggregate progress. Keep reviewer
+  identities, votes, findings and private evidence off the board permanently.
+- Before marking work ready, the coordinator runs `kstack-check review` with
+  the builder and two independent reviewers. Collect each private answer with
+  `kstack-check vote`. Run `kstack-check ready`. Report any missing proof.
+  Use distinct models when available. Never submit a vote on your own work.
+- Evaluate every changed skill directory with `kstack-check evaluate`.
+  Use representative positive and negative tasks. Keep evaluator inputs and
+  results outside the checkout. A tie or missing result cannot show a gain.
+- For speed or resource claims, use a `perf:` commit or `Performance-Claim:`
+  trailer and run `kstack-check bench`. Freeze the threshold and workload first.
+  Report the metric, raw samples and results. Withdraw unsupported claims.
+- Run `kstack-check <command> --help` for options. See
+  https://github.com/karanmrn/kstack/blob/master/docs/verification.md for the
+  evaluation and benchmark driver contracts. Never bypass a failed check.
+
 ## Projects message board
 
 - Start each project task with `~/.local/bin/project-board read` in the checkout.
