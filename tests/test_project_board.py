@@ -90,3 +90,21 @@ class ProjectBoardTest(unittest.TestCase):
                 self.assertTrue((root/'closed.failed').exists())
                 self.assertFalse((root/'open.json').exists())
                 post.post.assert_called_once_with(9, 'Checked', reply_to=4, request_id='open')
+
+    def test_blind_sessions_cannot_read_publish_or_log_review_evidence(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            packet = home / '.local/state/kstack-check/packets/random'
+            packet.mkdir(parents=True)
+            event = dict(hook_event_name='PostToolUse', session_id='w', tool_name='Bash',
+                         tool_input={'command':'git diff'}, cwd=str(packet))
+            env = dict(os.environ, HOME=temp)
+            for directory, extra in [(packet, {}), (home, {'KSTACK_BLIND':'1'})]:
+                event['cwd'] = str(directory)
+                options = dict(env={**env, **extra}, cwd=directory, text=True, capture_output=True)
+                subprocess.run([CLI, 'hook', 'codex'], input=json.dumps(event), check=True, **options)
+                self.assertFalse(list((home / '.local/share/msgboard/outbox').glob('*')))
+                for command in (['read'], ['note', 'private verdict']):
+                    result = subprocess.run([CLI, *command], **options)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('blind', result.stderr)
