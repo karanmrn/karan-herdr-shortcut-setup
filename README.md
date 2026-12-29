@@ -5,6 +5,8 @@ Plain files and symlinks - no nix, no package manager takeover.
 
 Setting up a new Mac? Start with [Install with an agent](INSTALL-WITH-AN-AGENT.md).
 
+Use the [Projects message board](docs/msgboard.md) for agent updates and cross-Mac handoffs.
+
 For background, read [Claude Code on a new Mac](docs/claude-code-on-a-new-mac.md).
 It covers:
 

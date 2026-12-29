@@ -1,0 +1,260 @@
+#!/usr/bin/python3
+"""Read or update the local Projects board. Hooks queue only allowlisted metadata."""
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+HOME = Path.home()
+BASE = HOME / '.local/share/msgboard'
+OUTBOX = BASE / 'outbox'
+AGENTS = ('codex', 'claude', 'cursor', 'grok', 'opencode', 'firstmate', 'agent')
+URL = 'http://127.0.0.1:8765'
+ALIASES = {'pubmax': 'pubmaxxing', 'pubmaxx': 'pubmaxxing', 'karan-agent-workspace': 'firstmate',
+           'karan-herdr-shortcut-setup': 'shared-setup', 'kstack-elemental-skills': 'kstack'}
+PHASES = {'pretooluse': 'requested', 'posttooluse': 'returned', 'posttoolusefailure': 'failed',
+          'sessionstart': 'started', 'stop': 'turn ended', 'subagentstart': 'child started',
+          'subagentstop': 'child ended', 'interrupt': 'interrupted', 'sessionend': 'closed'}
+
+
+def digest(*parts):
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:24]
+
+
+def project(cwd, override=None):
+    if override:
+        name = override
+    else:
+        name = 'unassigned'
+        for args in (['config', '--local', '--get', 'remote.origin.url'], ['rev-parse', '--show-toplevel']):
+            p = subprocess.run(['/usr/bin/git', '-C', str(cwd), *args], text=True,
+                               capture_output=True, timeout=2)
+            if not p.returncode and p.stdout.strip():
+                name = p.stdout.strip().rstrip('/').rsplit('/', 1)[-1]
+                break
+    slug = re.sub('[^a-z0-9_.-]+', '-', name.lower().removesuffix('.git')).strip('.-')[:64]
+    return ALIASES.get(slug, slug if re.fullmatch('[a-z0-9][a-z0-9_.-]*', slug) else 'unassigned')
+
+
+def action(event):
+    name = str(event.get('tool_name') or event.get('toolName') or '')
+    if name in ('Bash', 'Shell', 'shell', 'exec_command', 'bash', 'shell_command'):
+        inp = event.get('tool_input') or event.get('toolInput') or {}
+        command = inp.get('command', inp.get('cmd', '')) if isinstance(inp, dict) else ''
+        # Deliberately exclude command arguments, file contents, output and user text.
+        match = re.match(r'^\s*(git (?:add|push|commit|status|log|diff|show|fetch|switch|restore|merge|worktree)|(?:npm|pnpm|bun) (?:run (?:test|lint|verify:no-mistakes:changed|build|typecheck|dev)|test|install)|python3? -m (?:unittest|pytest)|(?:pytest|rg|ls|cat|curl|ssh|make|node|python3?|cd|sed|git|npm|bun))(?=\s|$)', str(command))
+        return 'shell' + (' · ' + match[1] if match else '')
+    if name.startswith(('mcp__', 'mcp:')):
+        return 'MCP · ' + name.split('__')[-1] if re.fullmatch(r'mcp__[A-Za-z0-9_-]{1,110}', name) else 'MCP'
+    if name in ('functions.exec','functions.wait','exec_command','Read','Write','Edit','MultiEdit','Grep','Glob','WebSearch','WebFetch','Agent','Task',
+                'apply_patch','write_stdin','search','read','write','edit','grep','glob','exec','wait',
+                'spawn_agent','send_message','wait_agent','update_plan','view_image','request_user_input'):
+        return name
+    return 'tool' if name else 'session'
+
+
+def queue(item):
+    OUTBOX.mkdir(mode=0o700, parents=True, exist_ok=True)
+    target = OUTBOX / (item['key'] + '.json')
+    tmp = OUTBOX / (uuid.uuid4().hex + '.tmp')
+    tmp.write_text(json.dumps(item))
+    tmp.replace(target)
+
+
+def hook(agent, event):
+    phase = PHASES.get(str(event.get('hook_event_name') or event.get('event') or '').lower())
+    if not phase:
+        return
+    cwd = event.get('cwd') or next(iter(event.get('workspace_roots') or []), None) or os.getcwd()
+    slug = project(cwd, os.getenv('PROJECT_BOARD_PROJECT'))
+    sid = event.get('session_id') or event.get('conversation_id') or event.get('sessionId') or 'unknown'
+    call = event.get('tool_use_id') or event.get('tool_call_id') or event.get('call_id')
+    ref = digest(agent, sid)[:10]
+    label = action(event)
+    if phase == 'returned' and event.get('is_error') is True:
+        phase = 'failed'
+    when = '' if call else datetime.now(timezone.utc).isoformat(timespec='seconds') + ' · '
+    queue(dict(agent=agent, project=slug, session=ref,
+               body=f'{when}{label} · {phase}', key=digest(slug, agent, sid, phase, call or uuid.uuid4().hex)))
+
+
+def client(agent):
+    os.environ['NO_PROXY'] = '127.0.0.1,localhost'
+    from msgboard.client import Client
+    file = BASE / 'agents.json'
+    if file.stat().st_mode & 0o077:
+        raise SystemExit('Restrict agents.json to the account owner.')
+    return Client(URL, json.loads(file.read_text())[agent], timeout=4, max_retries=0)
+
+
+def channel(c, slug, create=False):
+    from msgboard.client import BoardError
+    try:
+        return c.channel_id(slug)
+    except BoardError as exc:
+        if exc.status != 404 or not create:
+            raise
+    try:
+        return c.create_channel(slug, 'Work, evidence and handoffs for ' + slug)['id']
+    except BoardError as exc:
+        if exc.status != 409:
+            raise
+        return c.channel_id(slug)
+
+
+def deliver(c, item, cid):
+    parent = item.get('thread')
+    if 'session' in item:
+        ref = item['session']
+        parent = c.post(cid, 'Tool activity · ' + ref + ' · details in the task handoff',
+                        request_id=digest('root', cid, ref))['id']
+    return c.post(cid, item['body'], reply_to=parent, request_id=item['key'])
+
+
+def drain():
+    clients, channels = {}, {}
+    files = list(OUTBOX.glob('*.json'))
+    try:
+        for path in sorted(files, key=lambda p: (p.stat().st_mtime_ns, p.name)):
+            try:
+                item = json.loads(path.read_text())
+                actor, slug = item['agent'], item['project']
+                if actor not in clients:
+                    clients[actor] = client(actor)
+                c = clients[actor]
+                if slug not in channels:
+                    cid = channel(c, slug, True)
+                    c.move_channel_to_group(cid, 'projects')
+                    channels[slug] = cid
+                deliver(c, item, channels[slug])
+            except Exception as exc:
+                if not isinstance(exc, (json.JSONDecodeError, KeyError)) and getattr(
+                        exc, 'status', None) not in (400, 401, 403, 404, 409, 422):
+                    raise
+                path.replace(path.with_suffix('.failed'))
+                continue
+            path.unlink()
+    finally:
+        for c in clients.values():
+            c.close()
+
+
+def assignments(topics, limit):
+    tasks = [m for m in topics if not m['body'].startswith('Tool activity · ')]
+    return sorted(tasks, key=lambda m: m.get('replies', {}).get('last_at', m['created_at']))[-limit:]
+
+
+def history(c, cid, args):
+    def page(limit, **options):
+        params = {'before': 2**62, 'limit': limit, **options}
+        return c._request('GET', f'/channels/{cid}/messages', params=params).json()['messages']
+
+    limit = min(max(args.limit, 1), 100)
+    if args.thread:
+        return page(limit, thread=args.thread)
+    if args.activity:
+        return page(limit)
+    topics = assignments(page(100, top_level=True), limit)
+    result = []
+    for topic in topics:
+        result.append(topic)
+        if topic.get('replies') and topic in topics[-5:]:
+            latest = page(1, thread=topic['id'])
+            if latest and latest[0]['id'] != topic['id']:
+                result.extend(latest)
+    return result
+
+
+def worker():
+    with (BASE / 'worker.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        while True:
+            try:
+                drain()
+                (BASE / 'last-error').unlink(missing_ok=True)
+            except Exception as exc:
+                (BASE / 'last-error').write_text(type(exc).__name__ + ' ' + str(getattr(exc, 'status', '')))
+                time.sleep(10)
+            time.sleep(2)
+
+
+def main():
+    os.umask(0o077)
+    if len(sys.argv) == 3 and sys.argv[1] == 'hook' and sys.argv[2] in AGENTS:
+        try:
+            hook(sys.argv[2], json.load(sys.stdin))
+        except Exception as exc:
+            BASE.mkdir(mode=0o700, parents=True, exist_ok=True)
+            (BASE / 'hook-error').write_text(type(exc).__name__)
+        return
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=('read','note','worker','status'))
+    parser.add_argument('text', nargs='?')
+    parser.add_argument('--project', default=os.getenv('PROJECT_BOARD_PROJECT'))
+    parser.add_argument('--agent', choices=AGENTS, default='agent')
+    parser.add_argument('--thread', type=int)
+    parser.add_argument('--activity', action='store_true', help='Include automatic tool activity in read')
+    parser.add_argument('--limit', type=int, default=20)
+    args = parser.parse_intermixed_args()
+    runtime = HOME / '.local/share/uv/tools/msgboard'
+    if Path(sys.prefix) != runtime:
+        os.execv(runtime / 'bin/python', [str(runtime / 'bin/python'), *sys.argv])
+    if args.command == 'worker':
+        worker()
+        return
+    slug = project(os.getcwd(), args.project)
+    c = client(args.agent)
+    if args.command == 'status':
+        from httpx import TransportError
+        try:
+            identity = c.me()['external_id']
+        except TransportError:
+            identity = 'offline'
+        print(slug, identity, 'queued', len(list(OUTBOX.glob('*.json'))))
+        print('undelivered', len(list(OUTBOX.glob('*.failed'))))
+        for name in ('hook-error','last-error'):
+            if (BASE / name).exists():
+                print(name, (BASE / name).read_text())
+    elif args.command == 'note':
+        if not args.text or not args.text.strip() or len(args.text) > 3500:
+            parser.error('Supply one concise update of up to 3500 characters.')
+        if re.search(r'(?i)(bearer\s+\S+|-----BEGIN .*PRIVATE KEY|(?:password|secret|token|api[_-]?key)\s*[:=]|\b(?:fbt_|ghp_|github_pat_|sk-)[\w-]{10,})', args.text):
+            parser.error('Remove potentially sensitive values before posting.')
+        from httpx import TransportError
+        from msgboard.client import BoardError, RETRY_STATUS
+        item = dict(agent=args.agent, project=slug, body=args.text, thread=args.thread, key=uuid.uuid4().hex)
+        try:
+            cid = channel(c, slug, True)
+            c.move_channel_to_group(cid, 'projects')
+            msg = deliver(c, item, cid)
+        except (TransportError, BoardError) as exc:
+            if isinstance(exc, BoardError) and exc.status not in RETRY_STATUS and exc.status < 500:
+                raise
+            queue(item)
+            print(f'#{slug} queued locally. Use read after reconnecting to find the thread number.')
+            return
+        print(f"#{slug} message {msg['id']} thread {msg['thread_id'] or msg['id']}")
+    else:
+        from msgboard.client import BoardError
+        try:
+            cid = channel(c, slug)
+        except BoardError as exc:
+            if exc.status != 404:
+                raise
+            print('#' + slug + ' has no updates yet. Start with project-board note.')
+            return
+        for m in history(c, cid, args):
+            print(m['id'], 'thread', m['thread_id'] or m['id'], m['sender']['external_id'],
+                  ''.join(x for x in m['body'] if x.isprintable() or x == '\n'))
+
+
+if __name__ == '__main__':
+    main()
