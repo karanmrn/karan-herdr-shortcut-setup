@@ -21,8 +21,8 @@ files. Keep private work in separate accounts or restricted runners when
 you need an access boundary.
 
 The coordinator keeps the shared topic current. Post the scope and the
-number of completed reviews. Share findings only after both answers are
-locked. A tie, regression or missing evidence blocks a positive verdict.
+number of completed reviews. Keep identities, votes, findings and evidence in the private
+handoff, even after both answers are locked. A tie, regression or missing evidence blocks a positive verdict.
 
 Install the checks from the trusted kstack checkout with
 `python3 scripts/install-checks.py`. See the [verification guide](https://github.com/karanmrn/kstack/blob/master/docs/verification.md)

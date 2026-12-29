@@ -46,8 +46,8 @@ The current request and project rules win over them. The files live in the priva
 - For blind work, start a fresh isolated session with `KSTACK_BLIND=1`.
   Give each reviewer only their neutral packet. Never read the board, history,
   other answers or scores there. This exception takes priority over board
-  instructions. The coordinator posts progress without names or verdicts
-  until both independent reviews are recorded.
+  instructions. The coordinator posts only aggregate progress. Keep reviewer
+  identities, votes, findings and private evidence off the board permanently.
 - Before marking work ready, the coordinator runs `kstack-check review` with
   the builder and two independent reviewers. Collect each private answer with
   `kstack-check vote`. Run `kstack-check ready`. Report any missing proof.

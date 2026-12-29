@@ -99,8 +99,8 @@ class ProjectBoardTest(unittest.TestCase):
             event = dict(hook_event_name='PostToolUse', session_id='w', tool_name='Bash',
                          tool_input={'command':'git diff'}, cwd=str(packet))
             env = dict(os.environ, HOME=temp)
-            for directory, extra in [(packet, {}), (home, {'KSTACK_BLIND':'1'})]:
-                event['cwd'] = str(directory)
+            for directory, reported, extra in [(packet, packet, {}), (packet, home, {}), (home, home, {'KSTACK_BLIND':'1'})]:
+                event['cwd'] = str(reported)
                 options = dict(env={**env, **extra}, cwd=directory, text=True, capture_output=True)
                 subprocess.run([CLI, 'hook', 'codex'], input=json.dumps(event), check=True, **options)
                 self.assertFalse(list((home / '.local/share/msgboard/outbox').glob('*')))

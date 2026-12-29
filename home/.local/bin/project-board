@@ -79,7 +79,7 @@ def hook(agent, event):
     if not phase:
         return
     cwd = event.get('cwd') or next(iter(event.get('workspace_roots') or []), None) or os.getcwd()
-    if blind(cwd):
+    if blind(os.getcwd()) or blind(cwd):
         return
     slug = project(cwd, os.getenv('PROJECT_BOARD_PROJECT'))
     sid = event.get('session_id') or event.get('conversation_id') or event.get('sessionId') or 'unknown'
