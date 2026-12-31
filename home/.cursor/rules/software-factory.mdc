@@ -4,5 +4,7 @@ alwaysApply: true
 ---
 
 For blind work, use only the assigned packet. Do not read other files or the board.
-For all other project changes, read the software factory and independent
-verification sections of `~/.config/agents/AGENTS.md`. Follow project approval rules.
+For implementation, comparison or merge checks, read the Software factory
+and Independent verification sections of `~/.config/agents/AGENTS.md`.
+Use the matching skill without waiting for a command. Follow project rules
+and the requested scope. Checks grant no permission to merge or deploy.

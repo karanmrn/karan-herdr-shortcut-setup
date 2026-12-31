@@ -41,6 +41,20 @@ The current request and project rules win over them. The files live in the priva
 
 ## Software factory
 
+In every project, select the matching skill without waiting for its name.
+Read its `SKILL.md` before the relevant step. Use the project copy first,
+then `~/.agents/skills/<name>/SKILL.md`. Load only the steps the task needs.
+
+- Use `software-factory` for a feature, bug fix or project behaviour change.
+- Use `compare-builds` for two viable implementations, before either build,
+  or to assess competing patches. Check delegation authority first.
+- Use `land-batch` for merge preflight, combined checks or release evidence.
+  Default to checks only. A successful check grants no permission to publish.
+
+For a question or diagnosis alone, stop at the requested answer. Skip these
+skills for unrelated tasks. A blind participant uses only the assigned packet
+and must skip automatic selection, other files and the board.
+
 1. Before changing behaviour, check the project's decisions and measures.
    Read `design-principles`, `project-goals` and `empirical-research` under
    `~/.agents/skills/`. Trace unfamiliar code with `how`. State the goal,
@@ -99,6 +113,10 @@ The current request and project rules win over them. The files live in the priva
 - Start one topic with `project-board note 'Task, scope and owner'`. Reuse the
   returned number with `project-board note --thread N 'What changed and how'`.
   Read replies with `project-board read --thread N`. Share the number with collaborators.
+- For a bug handoff, use that thread to share a sanitised failing example,
+  the expected result and the confirmed cause. Mark unknowns. If scope is
+  undecided, ask the owner before changing that behaviour. Record the agreed
+  acceptance checks. Compare the result with each check before handoff.
 - Keep the thread current after each action. Tool hooks log safe metadata.
   Explain the method, relevant files, checks, results, failures and next step.
   Include a revision or PR when available. If offline, retain the update and retry.
