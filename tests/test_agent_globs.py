@@ -55,6 +55,28 @@ class AgentGlobsTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, f"{self.home}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin\n")
 
+    def test_factory_link_preserves_existing_backups_with_the_same_timestamp(self):
+        rule = self.home / ".cursor/rules/software-factory.mdc"
+        rule.parent.mkdir(parents=True)
+        rule.write_text("custom instructions")
+        backup = rule.with_name(rule.name + ".pre-dotfiles-20261231-120000")
+        backup.write_text("earlier instructions")
+        link = backup.with_name(backup.name + ".1")
+        link.symlink_to("missing")
+        date = self.home / "date"
+        date.write_text("#!/bin/sh\necho 20261231-120000\n")
+        date.chmod(0o700)
+        result = subprocess.run(
+            ["/bin/bash", str(REPO / "install.sh")],
+            env={"HOME": str(self.home), "PATH": f"{self.home}:/usr/bin:/bin"},
+            cwd=self.home, capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(rule.readlink(), REPO / "home/.cursor/rules/software-factory.mdc")
+        self.assertEqual(backup.read_text(), "earlier instructions")
+        self.assertEqual(link.readlink(), Path("missing"))
+        self.assertEqual(backup.with_name(backup.name + ".2").read_text(), "custom instructions")
+
     def test_installer_preserves_valid_and_dangling_links(self):
         dest = self.home / ".zshenv"
         for name, exists in [("existing.zshenv", True), ("missing.zshenv", False)]:

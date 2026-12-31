@@ -23,8 +23,13 @@ link() {
   mkdir -p "$(dirname "$dest")"
 
   if [ -e "$dest" ] || [ -L "$dest" ]; then
-    mv "$dest" "$dest.pre-dotfiles-$STAMP"
-    echo "backup $1 -> $1.pre-dotfiles-$STAMP"
+    local backup="$dest.pre-dotfiles-$STAMP" n=0
+    while [ -e "$backup" ] || [ -L "$backup" ]; do
+      n=$((n + 1))
+      backup="$dest.pre-dotfiles-$STAMP.$n"
+    done
+    mv -n "$dest" "$backup"
+    echo "backup $1 -> ${backup#"$HOME"/}"
   fi
 
   ln -s "$src" "$dest"
