@@ -39,6 +39,34 @@ The current request and project rules win over them. The files live in the priva
   verifiers, or automation unless the direct path exposes a concrete blocker or
   repeated need that justifies it.
 
+## Software factory
+
+1. Before changing behaviour, check the project's decisions and measures.
+   Read `design-principles`, `project-goals` and `empirical-research` under
+   `~/.agents/skills/`. Trace unfamiliar code with `how`. State the goal,
+   the rule that settles the tradeoff, the evidence and a repeatable check.
+   Test uncertain claims with the smallest reversible experiment. Ask once
+   about unresolved choices. Record confirmed decisions with their project.
+2. Turn mechanical rules into types, lint rules or behaviour tests at the
+   earliest reliable point. For a new gate, try five realistic faults in
+   disposable copies. Report which escaped. Keep the reason and exceptions.
+3. For behaviour changes with two viable solutions, start at the same base.
+   Run `kstack-check split` before either builder starts.
+   Give two isolated builders the same brief. Use `kstack-check compare`
+   to give both anonymous patches to two independent reviewers. Use four
+   different models when available. Require a reproduction for a defect.
+   Stop after two rounds. Report any missing independence or evidence.
+   Respect the project's rules for delegation and the swarm limit.
+4. Only the landing coordinator may update the default branch. Use
+   `kstack-check land` to check up to three changes together. Collect
+   `kstack-check platform` results for the exact commit on Linux, macOS
+   and Windows. Isolate failures and test the remaining group again.
+   Keep required PRs and protected queues. Never merge or use `--push`
+   without the owner's explicit approval for that work.
+5. For a repeated mistake, compare one rule change against the old rule
+   and no rule on the same unseen tasks. Keep only a measured improvement.
+   Leave ties and incomplete results out of the installed skills.
+
 ## Independent verification
 
 - Run `~/.local/bin/kstack-check plan` from the repository root after committing.
@@ -48,8 +76,8 @@ The current request and project rules win over them. The files live in the priva
   other answers or scores there. This exception takes priority over board
   instructions. The coordinator posts only aggregate progress. Keep reviewer
   identities, votes, findings and private evidence off the board permanently.
-- Before marking work ready, the coordinator runs `kstack-check review` with
-  the builder and two independent reviewers. Collect each private answer with
+- For a single build, run `kstack-check review` with the builder and two
+  independent reviewers. In both modes, collect each private answer with
   `kstack-check vote`. Run `kstack-check ready`. Report any missing proof.
   Use distinct models when available. Never submit a vote on your own work.
 - Evaluate every changed skill directory with `kstack-check evaluate`.
@@ -58,9 +86,10 @@ The current request and project rules win over them. The files live in the priva
 - For speed or resource claims, use a `perf:` commit or `Performance-Claim:`
   trailer and run `kstack-check bench`. Freeze the threshold and workload first.
   Report the metric, raw samples and results. Withdraw unsupported claims.
-- Run `kstack-check <command> --help` for options. See
+- Run `kstack-check <command> --help` for options. Read
+  `~/.local/share/kstack-check/verification.md` or
   https://github.com/karanmrn/kstack/blob/master/docs/verification.md for the
-  evaluation and benchmark driver contracts. Never bypass a failed check.
+  command examples and evidence formats. Never bypass a failed check.
 
 ## Projects message board
 
