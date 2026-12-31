@@ -10,17 +10,17 @@ Source of truth: `~/.dotfiles-karan/home/.config/agents/AGENTS.md`
 
 ## Working with Karan (SOUL.md, VOICE.md, USER.md)
 
-At the start of every session, read these three files and follow them:
+A blind participant (`KSTACK_BLIND=1`) uses only the assigned packet and
+any supplied isolated build inputs. Skip all ordinary startup steps, guides,
+automatic skill selection and board access. Stop at the private handoff.
+
+At the start of every other session, read these three files and follow them:
 
 - `~/.config/agents/SOUL.md`: who you are, what you value, red lines.
 - `~/.config/agents/VOICE.md`: how to talk to Karan.
 - `~/.config/agents/USER.md`: who Karan is and what his phrases mean.
 
 The current request and project rules win over them. The files live in the private repo karanmrn/prompt-mastery.
-
-@~/.config/agents/SOUL.md
-@~/.config/agents/VOICE.md
-@~/.config/agents/USER.md
 
 ---
 
@@ -52,8 +52,7 @@ then `~/.agents/skills/<name>/SKILL.md`. Load only the steps the task needs.
   Default to checks only. A successful check grants no permission to publish.
 
 For a question or diagnosis alone, stop at the requested answer. Skip these
-skills for unrelated tasks. A blind participant uses only the assigned packet
-and must skip automatic selection, other files and the board.
+skills for unrelated tasks.
 
 1. Before changing behaviour, check the project's decisions and measures.
    Read `design-principles`, `project-goals` and `empirical-research` under
@@ -85,7 +84,8 @@ and must skip automatic selection, other files and the board.
 
 - Run `~/.local/bin/kstack-check plan` from the repository root after committing.
   Recheck the final commit. Keep each project's own checks and approval rules.
-- For blind work, start a fresh isolated session with `KSTACK_BLIND=1`.
+- For blind work, set `KSTACK_BLIND=1` before launching a fresh isolated
+  session without personal instructions, automatic imports or shared tools.
   Give each reviewer only their neutral packet. Never read the board, history,
   other answers or scores there. This exception takes priority over board
   instructions. The coordinator posts only aggregate progress. Keep reviewer
