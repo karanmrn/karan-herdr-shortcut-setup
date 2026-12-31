@@ -3,6 +3,6 @@ description: Apply the shared software factory to project changes
 alwaysApply: true
 ---
 
-For project changes, read the software factory and independent verification
-sections of `~/.config/agents/AGENTS.md`. Follow project approval rules.
-For blind work, use only the assigned packet. Keep the board closed.
+For blind work, use only the assigned packet. Do not read other files or the board.
+For all other project changes, read the software factory and independent
+verification sections of `~/.config/agents/AGENTS.md`. Follow project approval rules.
