@@ -71,9 +71,14 @@ skills for unrelated tasks.
    Stop after two rounds. Report any missing independence or evidence.
    Respect the project's rules for delegation and the swarm limit.
 4. Only the landing coordinator may update the default branch. Use
-   `kstack-check land` to check up to three changes together. Collect
-   `kstack-check platform` results for the exact commit on Linux, macOS
-   and Windows. Isolate failures and test the remaining group again.
+   `kstack-check land` to check up to three changes together. Collect native
+   `kstack-check platform` results for that exact commit on Linux and macOS.
+   Require Windows only if the owner or project requires it, the checker
+   requests it, or the change affects Windows-specific behaviour. Examples
+   include drive paths, shell commands, installers and Windows CI. Use
+   `land --require-windows` for those cases on every run. Otherwise proceed
+   without Windows or a waiver. Include all results, even failures.
+   Isolate failures and test the remaining group again.
    Keep required PRs and protected queues. Never merge or use `--push`
    without the owner's explicit approval for that work.
 5. For a repeated mistake, compare one rule change against the old rule
