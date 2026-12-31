@@ -141,6 +141,9 @@ class AgentGlobsTest(unittest.TestCase):
             self.assertFalse(dest.is_symlink())
             self.assertEqual(dest.read_text(), "Claude-specific instructions\n")
             self.assertEqual(list(dest.parent.glob("CLAUDE.md.pre-dotfiles-*")), [])
+            rule = dest.parent / "rules/kstack-factory.md"
+            self.assertTrue(rule.is_symlink())
+            self.assertEqual(rule.resolve(), REPO / "home/.claude/rules/kstack-factory.md")
 
     def test_installer_links_absent_destination_and_is_idempotent(self):
         dest = self.home / ".zshenv"
@@ -154,6 +157,8 @@ class AgentGlobsTest(unittest.TestCase):
         self.assertIn("ok     .zshenv", result.stdout)
         self.assertEqual(dest.lstat().st_ino, inode)
         self.assertEqual(list(self.home.glob(".zshenv.pre-dotfiles-*")), [])
+        self.assertTrue((self.home / ".claude/CLAUDE.md").samefile(REPO / "home/.config/agents/AGENTS.md"))
+        self.assertFalse((self.home / ".claude/rules/kstack-factory.md").is_symlink())
 
     def test_firstmate_login_environment_works_outside_default_clone(self):
         result = self.install()

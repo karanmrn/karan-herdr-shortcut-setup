@@ -66,6 +66,9 @@ fi
 # Claude may have its own instructions in addition to the shared rules.
 if [ -e "$HOME/.claude/CLAUDE.md" ] || [ -L "$HOME/.claude/CLAUDE.md" ]; then
   echo "keep   .claude/CLAUDE.md (existing Claude instructions)"
+  if [ ! "$HOME/.claude/CLAUDE.md" -ef "$REPO/home/.config/agents/AGENTS.md" ]; then
+    link ".claude/rules/kstack-factory.md"
+  fi
 else
   link ".claude/CLAUDE.md" "$REPO/home/.config/agents/AGENTS.md"
 fi
