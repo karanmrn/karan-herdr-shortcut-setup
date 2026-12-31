@@ -10,17 +10,17 @@ Source of truth: `~/.dotfiles-karan/home/.config/agents/AGENTS.md`
 
 ## Working with Karan (SOUL.md, VOICE.md, USER.md)
 
-At the start of every session, read these three files and follow them:
+A blind participant (`KSTACK_BLIND=1`) uses only the assigned packet and
+any supplied isolated build inputs. Skip all ordinary startup steps, guides,
+automatic skill selection and board access. Stop at the private handoff.
+
+At the start of every other session, read these three files and follow them:
 
 - `~/.config/agents/SOUL.md`: who you are, what you value, red lines.
 - `~/.config/agents/VOICE.md`: how to talk to Karan.
 - `~/.config/agents/USER.md`: who Karan is and what his phrases mean.
 
 The current request and project rules win over them. The files live in the private repo karanmrn/prompt-mastery.
-
-@~/.config/agents/SOUL.md
-@~/.config/agents/VOICE.md
-@~/.config/agents/USER.md
 
 ---
 
@@ -39,17 +39,64 @@ The current request and project rules win over them. The files live in the priva
   verifiers, or automation unless the direct path exposes a concrete blocker or
   repeated need that justifies it.
 
+## Software factory
+
+In every project, select the matching skill without waiting for its name.
+Read its `SKILL.md` before the relevant step. Use the project copy first,
+then `~/.agents/skills/<name>/SKILL.md`. Load only the steps the task needs.
+
+- Use `software-factory` for a feature, bug fix or project behaviour change.
+- Use `compare-builds` for two viable implementations, before either build,
+  or to assess competing patches. Check delegation authority first.
+- Use `land-batch` for merge preflight, combined checks or release evidence.
+  Default to checks only. A successful check grants no permission to publish.
+
+For a question or diagnosis alone, stop at the requested answer. Skip these
+skills for unrelated tasks.
+
+1. Before changing behaviour, check the project's decisions and measures.
+   Read `design-principles`, `project-goals` and `empirical-research` under
+   `~/.agents/skills/`. Trace unfamiliar code with `how`. State the goal,
+   the rule that settles the tradeoff, the evidence and a repeatable check.
+   Test uncertain claims with the smallest reversible experiment. Ask once
+   about unresolved choices. Record confirmed decisions with their project.
+2. Turn mechanical rules into types, lint rules or behaviour tests at the
+   earliest reliable point. For a new gate, try five realistic faults in
+   disposable copies. Report which escaped. Keep the reason and exceptions.
+3. For behaviour changes with two viable solutions, start at the same base.
+   Run `kstack-check split` before either builder starts.
+   Give two isolated builders the same brief. Use `kstack-check compare`
+   to give both anonymous patches to two independent reviewers. Use four
+   different models when available. Require a reproduction for a defect.
+   Stop after two rounds. Report any missing independence or evidence.
+   Respect the project's rules for delegation and the swarm limit.
+4. Only the landing coordinator may update the default branch. Use
+   `kstack-check land` to check up to three changes together. Collect native
+   `kstack-check platform` results for that exact commit on Linux and macOS.
+   Require Windows only if the owner or project requires it, the checker
+   requests it, or the change affects Windows-specific behaviour. Examples
+   include drive paths, shell commands, installers and Windows CI. Use
+   `land --require-windows` for those cases on every run. Otherwise proceed
+   without Windows or a waiver. Include all results, even failures.
+   Isolate failures and test the remaining group again.
+   Keep required PRs and protected queues. Never merge or use `--push`
+   without the owner's explicit approval for that work.
+5. For a repeated mistake, compare one rule change against the old rule
+   and no rule on the same unseen tasks. Keep only a measured improvement.
+   Leave ties and incomplete results out of the installed skills.
+
 ## Independent verification
 
 - Run `~/.local/bin/kstack-check plan` from the repository root after committing.
   Recheck the final commit. Keep each project's own checks and approval rules.
-- For blind work, start a fresh isolated session with `KSTACK_BLIND=1`.
+- For blind work, set `KSTACK_BLIND=1` before launching a fresh isolated
+  session without personal instructions, automatic imports or shared tools.
   Give each reviewer only their neutral packet. Never read the board, history,
   other answers or scores there. This exception takes priority over board
   instructions. The coordinator posts only aggregate progress. Keep reviewer
   identities, votes, findings and private evidence off the board permanently.
-- Before marking work ready, the coordinator runs `kstack-check review` with
-  the builder and two independent reviewers. Collect each private answer with
+- For a single build, run `kstack-check review` with the builder and two
+  independent reviewers. In both modes, collect each private answer with
   `kstack-check vote`. Run `kstack-check ready`. Report any missing proof.
   Use distinct models when available. Never submit a vote on your own work.
 - Evaluate every changed skill directory with `kstack-check evaluate`.
@@ -58,9 +105,10 @@ The current request and project rules win over them. The files live in the priva
 - For speed or resource claims, use a `perf:` commit or `Performance-Claim:`
   trailer and run `kstack-check bench`. Freeze the threshold and workload first.
   Report the metric, raw samples and results. Withdraw unsupported claims.
-- Run `kstack-check <command> --help` for options. See
+- Run `kstack-check <command> --help` for options. Read
+  `~/.local/share/kstack-check/verification.md` or
   https://github.com/karanmrn/kstack/blob/master/docs/verification.md for the
-  evaluation and benchmark driver contracts. Never bypass a failed check.
+  command examples and evidence formats. Never bypass a failed check.
 
 ## Projects message board
 
@@ -70,6 +118,10 @@ The current request and project rules win over them. The files live in the priva
 - Start one topic with `project-board note 'Task, scope and owner'`. Reuse the
   returned number with `project-board note --thread N 'What changed and how'`.
   Read replies with `project-board read --thread N`. Share the number with collaborators.
+- For a bug handoff, use that thread to share a sanitised failing example,
+  the expected result and the confirmed cause. Mark unknowns. If scope is
+  undecided, ask the owner before changing that behaviour. Record the agreed
+  acceptance checks. Compare the result with each check before handoff.
 - Keep the thread current after each action. Tool hooks log safe metadata.
   Explain the method, relevant files, checks, results, failures and next step.
   Include a revision or PR when available. If offline, retain the update and retry.

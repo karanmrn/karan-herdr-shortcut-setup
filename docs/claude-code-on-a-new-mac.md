@@ -90,6 +90,8 @@ links:
 | Link in your home folder | Repo file |
 |---|---|
 | `~/.claude/CLAUDE.md` | `home/.config/agents/AGENTS.md`, only if absent |
+| `~/.claude/rules/kstack-factory.md` | Shared factory routing when Claude has separate instructions |
+| `~/.cursor/rules/software-factory.mdc` | Shared factory routing for Cursor |
 | `~/.codex/AGENTS.md` | `home/.config/agents/AGENTS.md` |
 | `~/.config/opencode/AGENTS.md` | `home/.config/agents/AGENTS.md` |
 | `~/.grok/AGENTS.md` | `home/.config/agents/AGENTS.md` |

@@ -23,8 +23,13 @@ link() {
   mkdir -p "$(dirname "$dest")"
 
   if [ -e "$dest" ] || [ -L "$dest" ]; then
-    mv "$dest" "$dest.pre-dotfiles-$STAMP"
-    echo "backup $1 -> $1.pre-dotfiles-$STAMP"
+    local backup="$dest.pre-dotfiles-$STAMP" n=0
+    while [ -e "$backup" ] || [ -L "$backup" ]; do
+      n=$((n + 1))
+      backup="$dest.pre-dotfiles-$STAMP.$n"
+    done
+    mv -n "$dest" "$backup"
+    echo "backup $1 -> ${backup#"$HOME"/}"
   fi
 
   ln -s "$src" "$dest"
@@ -42,6 +47,7 @@ link ".config/starship.toml"
 link ".config/firstmate/env.zsh" "$REPO/home/firstmate-env.zsh"
 link ".config/agents/AGENTS.md"
 link ".cursor/rules/jev-review.mdc"
+link ".cursor/rules/software-factory.mdc"
 link ".claude/statusline.sh"
 link ".claude/skills/desktop-agent-workflows"
 link ".agents/skills/openrouter" "$REPO/home/.claude/skills/openrouter"
@@ -65,6 +71,9 @@ fi
 # Claude may have its own instructions in addition to the shared rules.
 if [ -e "$HOME/.claude/CLAUDE.md" ] || [ -L "$HOME/.claude/CLAUDE.md" ]; then
   echo "keep   .claude/CLAUDE.md (existing Claude instructions)"
+  if [ ! "$HOME/.claude/CLAUDE.md" -ef "$REPO/home/.config/agents/AGENTS.md" ]; then
+    link ".claude/rules/kstack-factory.md"
+  fi
 else
   link ".claude/CLAUDE.md" "$REPO/home/.config/agents/AGENTS.md"
 fi

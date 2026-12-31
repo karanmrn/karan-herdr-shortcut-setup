@@ -1,0 +1,14 @@
+---
+description: Apply the shared software factory to project changes
+alwaysApply: true
+---
+
+If you are a blind participant, use only the assigned packet and any supplied
+isolated build inputs. Do not consult guides, history or the board. Stop after
+the private handoff. Skip all instructions below.
+
+For other sessions, when implementing a change, comparing solutions or
+checking a merge, read the Software factory, Independent verification and
+Projects message board sections of `~/.config/agents/AGENTS.md`. Use the
+matching skill without waiting for a command. Follow project rules and the
+requested scope. Checks grant no permission to delegate, merge or deploy.
