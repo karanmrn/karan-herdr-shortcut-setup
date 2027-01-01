@@ -173,3 +173,8 @@ and login `.zprofile` hooks. It preserves nonempty environment overrides:
 It uses the Anthropic API directly and consumes Console API credits.
 It clears conflicting authentication and cloud-provider settings inside a
 subshell. See [Secrets](#secrets-are-not-in-this-repo) for its credential source.
+
+## License
+
+This repository's own code and documentation are licensed under the [MIT License](LICENSE).
+Third-party parts keep their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
